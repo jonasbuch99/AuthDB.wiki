@@ -8,3 +8,4 @@ Hver gang koden bliver deployed med en ny versionhistorik forberede denne delt a
 Den tidligere pakkede NuGet fil bliver her deployed til produktion i sydtrafiks NuGet miljø og kan herfra hentes direkte i systemet
 
 # Install in projekt
+![](https://user-images.githubusercontent.com/4233151/114172786-6cf1c600-9936-11eb-9db4-673a27fbed4b.PNG)
