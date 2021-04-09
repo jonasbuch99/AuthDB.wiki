@@ -1,4 +1,3 @@
-Welcome to the AuthDB wiki!
 /*CREATE TABLES*/
 create table Users(
  userID int identity(1,1) primary key,
