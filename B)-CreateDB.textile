@@ -59,13 +59,19 @@ values(1,1,1)
 go 
 insert into userRightsXref(userID,sysID,levelID)
 values(1,1,4)
+go
+insert into userRightsXref(userID,sysID,levelID)
+values(2,1,2)
+go 
+insert into userRightsXref(userID,sysID,levelID)
+values(2,1,3)
 
-declare @password varchar(50) = 'sydtrafik100';
+declare @password varchar(50) = 'MyP@ssword';
 declare @salt uniqueidentifier = newid();
 insert into dbo.Users(userName, email , password, salt)
 values (
-'Jonas Buch',
-'jobu@sydtrafik.dk',
+'Test User',
+'test@email.dk',
 HASHBYTES('sha2_512',@password + CAST(@salt as nvarchar(36))),
 @salt
 );
@@ -84,21 +90,21 @@ create proc dbo.CreateToken(
 @token varchar(max),
 @system int)
 as 
-IF NOT EXISTS (SELECT userID,sysID FROM Tokens WHERE userID = @userId AND sysID = @system)
+IF NOT EXISTS (SELECT userID,sysID FROM Tokens WHERE userID = @userId AND sysID = @system and expiredate >= getdate())
    BEGIN
        INSERT INTO Tokens(userID, sysID, token)
        VALUES (@userId, @system, @token)
    END
    ELSE
 	BEGIN
-        SELECT token FROM Tokens WHERE userID = @userId AND sysID = @system
+        SELECT token FROM Tokens WHERE userID = @userId AND sysID = @system and expiredate >= getdate()
     END
 
 
 create proc dbo.ValidateAccess(@token varchar(100),@sysID int)
 as begin 
 DECLARE @userID INTEGER
-set @userID = (select userID from Tokens where token = @token and sysID = @sysID);
+set @userID = (select userID from Tokens where token = @token and sysID = @sysID and expiredate >= getdate());
 select levelID from userRightsXref where userID = @userID and sysID = @sysID
 end
 
